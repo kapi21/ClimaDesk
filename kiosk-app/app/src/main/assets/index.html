@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#f4f3ef" />
-  <title>SwitchBot E-Ink Dashboard</title>
+  <meta name="theme-color" content="#F2F2F7" />
+  <title>ClimaDesk Lite</title>
   <style>
     @font-face {
       font-family: 'Casio115';
@@ -29,30 +29,34 @@
 
     :root {
       --night: 0;
-      --bg: #eceae3;
-      --card-bg: #fdfdfc;
-      --tile-bg: #faf8f2;
-      --border-ink: #222222;
-      --border-light: #dcd9d0;
-      --text-main: #141414;
-      --text-muted: #525252;
-      --text-faint: #807f7a;
-      --badge-bg: #dfded7;
-      --badge-border: #222222;
+      --bg: #F2F2F7;
+      --card-bg: #FFFFFF;
+      --tile-bg: #F2F2F7;
+      --border-ink: #C6C6C8;
+      --border-light: #E5E5EA;
+      --text-main: #1C1C1E;
+      --text-muted: #8E8E93;
+      --text-faint: #AEAEB2;
+      --badge-bg: #E5E5EA;
+      --badge-border: #C6C6C8;
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --modal-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     body.night {
-      --bg: #101114;
-      --card-bg: #18191e;
-      --tile-bg: #22242c;
-      --border-ink: #464a58;
-      --border-light: #2d303b;
-      --text-main: #f4f3ef;
-      --text-muted: #a0a4b2;
-      --text-faint: #656977;
-      --badge-bg: #2d303c;
-      --badge-border: #525666;
+      --bg: #000000;
+      --card-bg: #1C1C1E;
+      --tile-bg: #2C2C2E;
+      --border-ink: #38383A;
+      --border-light: #2C2C2E;
+      --text-main: #F2F2F7;
+      --text-muted: #8E8E93;
+      --text-faint: #636366;
+      --badge-bg: #2C2C2E;
+      --badge-border: #38383A;
+      --card-shadow: none;
+      --modal-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
     body.night .seg.off {
@@ -61,20 +65,20 @@
     }
 
     body.night .left-section-bottom {
-      background-color: #1c1d23;
+      background-color: var(--tile-bg);
     }
 
     body.night .city-picker {
-      background: #18191e;
-      border-color: #464a58;
+      background: var(--card-bg);
+      border-color: var(--border-ink);
     }
 
     body.night .city-picker-input,
     body.night .city-picker-item,
     body.night .city-picker-cancel {
-      background: #22242c;
-      color: #f4f3ef;
-      border-color: #464a58;
+      background: var(--tile-bg);
+      color: var(--text-main);
+      border-color: var(--border-ink);
     }
 
     * {
@@ -118,7 +122,7 @@
       height: 26px;
       padding: 0 4px;
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-main);
       flex-shrink: 0;
     }
@@ -143,9 +147,9 @@
       display: inline-flex;
       align-items: center;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 400;
       font-size: 0.92rem;
-      letter-spacing: 0.01em;
+      letter-spacing: 0;
     }
 
     .top-right {
@@ -190,8 +194,9 @@
 
     .card {
       background-color: var(--card-bg);
-      border: 2px solid var(--border-ink);
-      border-radius: 14px;
+      border: none;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -225,13 +230,13 @@
 
     .header-date {
       font-size: 1.02rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: var(--text-main);
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--text-muted);
       width: 100%;
       text-align: center;
       line-height: 1.15;
-      text-transform: uppercase;
+      text-transform: none;
     }
 
     .svg-clock {
@@ -268,8 +273,8 @@
     }
 
     .divider {
-      height: 2px;
-      background-color: var(--border-ink);
+      height: 1px;
+      background-color: var(--border-light);
       width: 100%;
       flex-shrink: 0;
     }
@@ -289,7 +294,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-weight: 800;
+      font-weight: 600;
     }
 
     .sun-time svg {
@@ -328,7 +333,7 @@
 
     .weather-temp-main {
       font-size: 3.6rem;
-      font-weight: 800;
+      font-weight: 300;
       line-height: 1;
       letter-spacing: -0.03em;
       color: var(--text-main);
@@ -346,9 +351,9 @@
 
     .condition-text {
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight: 500;
       color: var(--text-main);
-      letter-spacing: 0.01em;
+      letter-spacing: 0;
     }
 
     .weather-sub-info {
@@ -357,7 +362,7 @@
       justify-content: center;
       gap: 10px;
       font-size: 0.95rem;
-      font-weight: 800;
+      font-weight: 400;
       color: var(--text-muted);
     }
 
@@ -376,9 +381,9 @@
 
     .hourly-title {
       font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
       color: var(--text-muted);
       text-align: left;
     }
@@ -401,14 +406,15 @@
       flex: 1;
       height: 100%;
       background: var(--card-bg);
-      border: 1.5px solid var(--border-light);
-      border-radius: 8px;
+      border: none;
+      border-radius: 12px;
       padding: 2px 1px;
+      box-shadow: var(--card-shadow);
     }
 
     .hourly-time {
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight: 500;
       color: var(--text-muted);
       margin-bottom: 1px;
     }
@@ -424,7 +430,7 @@
 
     .hourly-temp {
       font-size: 0.95rem;
-      font-weight: 800;
+      font-weight: 600;
       color: var(--text-main);
     }
 
@@ -444,8 +450,8 @@
       justify-content: space-between;
       flex: 1;
       background: var(--tile-bg);
-      border: 1.5px solid var(--border-light);
-      border-radius: 10px;
+      border: none;
+      border-radius: 12px;
       padding: 0 10px;
     }
 
@@ -466,14 +472,14 @@
 
     .metric-lite-label {
       font-size: 0.85rem;
-      font-weight: 800;
+      font-weight: 400;
       color: var(--text-muted);
-      letter-spacing: 0.03em;
+      letter-spacing: 0;
     }
 
     .metric-lite-value {
       font-size: 1.6rem;
-      font-weight: 800;
+      font-weight: 600;
       color: var(--text-main);
       letter-spacing: -0.01em;
     }
@@ -485,7 +491,7 @@
 
     .ink-stroke {
       stroke: var(--text-main);
-      stroke-width: 2.3;
+      stroke-width: 1.8;
       stroke-linecap: round;
       stroke-linejoin: round;
       fill: none;
@@ -504,12 +510,12 @@
       top: 10%;
       bottom: 10%;
       z-index: 100;
-      background: #eceae3;
+      background: var(--card-bg);
       padding: 1.5rem;
       flex-direction: column;
-      border: 2.5px solid var(--border-ink);
+      border: 1px solid var(--border-ink);
       border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      box-shadow: var(--modal-shadow);
     }
 
     .city-picker.open {
@@ -525,26 +531,26 @@
 
     .city-picker-title {
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight: 600;
     }
 
     .city-picker-cancel {
-      border: 2px solid var(--border-ink);
-      background: #fff;
+      border: 1px solid var(--border-ink);
+      background: var(--tile-bg);
       color: var(--text-main);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 0.4rem 0.9rem;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
     }
 
     .city-picker-input {
       width: 100%;
-      border: 2px solid var(--border-ink);
-      background: #fff;
+      border: 1px solid var(--border-ink);
+      background: var(--tile-bg);
       color: var(--text-main);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 0.8rem 1rem;
       font-size: 1.1rem;
       font-family: inherit;
@@ -561,18 +567,19 @@
 
     .city-picker-item {
       text-align: left;
-      border: 1.5px solid var(--border-light);
-      background: #fff;
+      border: none;
+      background: var(--tile-bg);
       padding: 0.85rem 1rem;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 1.05rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
       margin-bottom: 6px;
     }
 
     .city-picker-item:active {
-      background: #eceae3;
+      background: var(--badge-bg);
+      opacity: 0.85;
     }
 
     /* Modal de Ajustes */
@@ -587,9 +594,9 @@
       background: var(--card-bg);
       padding: 1.25rem 1.5rem;
       flex-direction: column;
-      border: 3px solid var(--border-ink);
+      border: 1px solid var(--border-ink);
       border-radius: 18px;
-      box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+      box-shadow: var(--modal-shadow);
       color: var(--text-main);
     }
 
@@ -603,25 +610,25 @@
       align-items: center;
       margin-bottom: 12px;
       padding-bottom: 8px;
-      border-bottom: 2px solid var(--border-ink);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .settings-title {
       font-size: 1.35rem;
-      font-weight: 800;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .settings-close-btn {
-      border: 2px solid var(--border-ink);
+      border: 1px solid var(--border-ink);
       background: var(--tile-bg);
       color: var(--text-main);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 0.4rem 1rem;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
     }
 
@@ -636,7 +643,7 @@
 
     .settings-section {
       background: var(--tile-bg);
-      border: 1.5px solid var(--border-light);
+      border: none;
       border-radius: 12px;
       padding: 14px 18px;
       display: flex;
@@ -646,22 +653,22 @@
 
     .settings-section-title {
       font-size: 0.95rem;
-      font-weight: 800;
+      font-weight: 500;
       color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      text-transform: none;
+      letter-spacing: 0;
       margin-bottom: 2px;
     }
 
     .settings-select {
       width: 100%;
-      border: 2px solid var(--border-ink);
+      border: 1px solid var(--border-ink);
       background: var(--card-bg);
       color: var(--text-main);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 0.85rem 1.1rem;
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 500;
       font-family: inherit;
       line-height: 1.35;
       box-sizing: border-box;
@@ -674,13 +681,13 @@
     }
 
     .settings-btn {
-      border: 1.5px solid var(--border-ink);
+      border: 1px solid var(--border-ink);
       background: var(--card-bg);
       color: var(--text-main);
       padding: 10px 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       line-height: 1.3;
       white-space: nowrap;
@@ -797,7 +804,7 @@
       <!-- COLUMNA 1: Reloj Digital Grande, Fecha y Amanecer/Atardecer -->
       <div class="card card-left">
         <div class="left-section-top">
-          <div class="header-date" id="txt-header-date">JUEVES 1 DE OCTUBRE</div>
+          <div class="header-date" id="txt-header-date">Jueves 1 de octubre</div>
 
           <!-- Reloj 7 Segmentos SVG Grande -->
           <div class="svg-clock" id="svg-clock">
@@ -827,8 +834,8 @@
               <polyline points="9 5 12 2 15 5"/>
             </svg>
             <div style="display:flex;flex-direction:column;text-align:left">
-              <span style="font-size:0.85rem;font-weight:800;color:var(--text-muted);letter-spacing:0.04em">AMANECER</span>
-              <span id="txt-sunrise" style="font-size:1.75rem;font-weight:800;line-height:1">--:--</span>
+              <span style="font-size:0.85rem;font-weight:500;color:var(--text-muted);letter-spacing:0">Amanecer</span>
+              <span id="txt-sunrise" style="font-size:1.75rem;font-weight:600;line-height:1">--:--</span>
             </div>
           </div>
           <div class="sun-time">
@@ -842,8 +849,8 @@
               <polyline points="9 6 12 9 15 6"/>
             </svg>
             <div style="display:flex;flex-direction:column;text-align:left">
-              <span style="font-size:0.85rem;font-weight:800;color:var(--text-muted);letter-spacing:0.04em">ATARDECER</span>
-              <span id="txt-sunset" style="font-size:1.75rem;font-weight:800;line-height:1">--:--</span>
+              <span style="font-size:0.85rem;font-weight:500;color:var(--text-muted);letter-spacing:0">Atardecer</span>
+              <span id="txt-sunset" style="font-size:1.75rem;font-weight:600;line-height:1">--:--</span>
             </div>
           </div>
         </div>
@@ -906,7 +913,7 @@
                   <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
                 </svg>
               </span>
-              <span class="metric-lite-label">HUMEDAD</span>
+              <span class="metric-lite-label">Humedad</span>
             </div>
             <div class="metric-lite-value" id="val-humidity">--%</div>
           </div>
@@ -922,7 +929,7 @@
                   <line x1="16" y1="21" x2="16" y2="23"/>
                 </svg>
               </span>
-              <span class="metric-lite-label">PROB. AHORA</span>
+              <span class="metric-lite-label">Prob. ahora</span>
             </div>
             <div class="metric-lite-value" id="val-pop-now">--%</div>
           </div>
@@ -935,7 +942,7 @@
                   <path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 1-6 0v-7"/>
                 </svg>
               </span>
-              <span class="metric-lite-label">PROB. MÁX HOY</span>
+              <span class="metric-lite-label">Prob. máx hoy</span>
             </div>
             <div class="metric-lite-value" id="val-pop-today">--%</div>
           </div>
@@ -951,7 +958,7 @@
                   <line x1="16" y1="18" x2="16" y2="22"/>
                 </svg>
               </span>
-              <span class="metric-lite-label">PRECIPITACIÓN</span>
+              <span class="metric-lite-label">Precipitación</span>
             </div>
             <div class="metric-lite-value" id="val-precip">0.0 mm</div>
           </div>
@@ -1341,7 +1348,7 @@
       var d = now.getDate();
       var dayName = DAYS_FULL_ES[now.getDay()];
       var monthName = MONTHS_ES[now.getMonth()];
-      document.getElementById('txt-header-date').textContent = dayName.toUpperCase() + ' ' + d + ' DE ' + monthName.toUpperCase();
+      document.getElementById('txt-header-date').textContent = dayName + ' ' + d + ' de ' + monthName.toLowerCase();
 
       // Actualizar tema automáticamente según la hora actual
       updateTheme();

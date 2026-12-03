@@ -10,8 +10,8 @@ android {
         applicationId = "es.climadesk.app"
         minSdk = 21
         targetSdk = 25
-        versionCode = 14
-        versionName = "1.8.4-lite"
+        versionCode = 15
+        versionName = "1.8.5-lite"
     }
 
     buildTypes {

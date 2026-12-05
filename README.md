@@ -1,36 +1,38 @@
 # ClimaDesk
 
-**Dale una segunda vida a ese móvil que ya no usas.**
+**Dale una segunda vida a ese móvil o tablet que ya no usas.**
 
-ClimaDesk convierte un smartphone antiguo en un **dashboard de escritorio**: reloj permanente a pantalla completa, con el clima de tu ubicación (o de la ciudad que elijas). Sin cuentas, sin publicidad y sin depender de un PC.
+ClimaDesk convierte un Android antiguo en un **dashboard de escritorio**: reloj a pantalla completa, clima, métricas y previsión. Sin cuentas, sin publicidad y sin depender de un PC.
 
-Pensado para dejarlo apoyado en la mesa, cargando, y echarle un vistazo de un golpe de ojo: hora, fecha, temperatura, sensación térmica y un mini-pronóstico.
+Una sola APK (**v2.0.3**) adaptable a móvil y tablet, con pieles **Original** y **Apple Feel**.
 
-### 📱 Tablet (Samsung Galaxy Tab 2) — E-Ink Color Dashboard
-![ClimaDesk Tablet E-Ink Color](docs/tablet-preview.png)
+### Galaxy Tab 2 — Color
+![ClimaDesk Tablet](docs/tablet-preview.png)
 
-### 📲 Smartphone (Xiaomi Redmi 4X) — Lite Dashboard
-![ClimaDesk Redmi 4X Lite](docs/redmi-preview.png)
+### Redmi 4X — Landscape
+![ClimaDesk Redmi](docs/redmi-preview.png)
 
 ---
 
-## APKs Listas para Instalar
+## Descargar
 
-En la carpeta [`apks/`](apks/) dispones de las compilaciones directas:
-- **`apks/app-tablet-color-debug.apk`**: Versión Galaxy Tab 2 — E-Ink Color (fondo blanco roto + elementos a color).
-- **`apks/app-tablet-debug.apk`**: Versión Galaxy Tab 2 — E-Ink Monocromo.
-- **`apks/app-redmi-debug.apk`**: Versión Xiaomi Redmi 4X — Edición Lite 640x360 dp.
+Release: **[v2.0.3](https://github.com/kapi21/ClimaDesk/releases/tag/v2.0.3)**
+
+- APK: [`Climadesk-v2.0.3.apk`](https://github.com/kapi21/ClimaDesk/releases/download/v2.0.3/Climadesk-v2.0.3.apk)
+- Mismo `applicationId` (`es.climadesk.app`): al instalar sustituye builds anteriores (Lite/Tab).
+
+Rama de desarrollo actual: `tablet-galaxy-tab2-color-apple`.
+
+---
 
 ## ¿Para qué sirve?
 
-Muchos dispositivos Android viejos siguen siendo perfectamente válidos… si les das un propósito claro. ClimaDesk es ese propósito:
-
 - **Reloj de mesa** siempre encendido
-- **Clima local** actualizado en segundo plano
-- **Kiosk sencillo**: interfaz inmersiva, sin distracciones
-- **Autónomo**: solo necesita Wi‑Fi (o datos) e internet
+- **Clima local** (Open-Meteo) + calidad del aire + previsión 7 días
+- **Kiosk** inmersivo (puede ser launcher / Home)
+- Autónomo: solo Wi‑Fi (o datos) e internet
 
-Ideal para el despacho, la cocina, el taller o cualquier rincón donde quieras un reloj útil de verdad.
+Ideal para despacho, cocina, taller o cualquier rincón donde quieras un vistazo rápido.
 
 ---
 
@@ -38,103 +40,73 @@ Ideal para el despacho, la cocina, el taller o cualquier rincón donde quieras u
 
 | | |
 |---|---|
-| 🕐 | Reloj grande con fecha en español |
-| 🌤️ | Clima actual vía [Open-Meteo](https://open-meteo.com/) |
-| 📍 | Ubicación automática (GPS / Wi‑Fi / red) |
-| 🏙️ | O escribe una ciudad a mano |
-| ↻ | Actualización manual y automática (~30 min) |
-| 📶 | Si no hay red, muestra el **último dato guardado** |
-| 🌓 | Tema día / noche según la hora |
-| 🔮 | Mini-pronóstico de las próximas horas |
+| 🕐 | Reloj grande (7 segmentos u tipográfico en Apple Feel) |
+| 🌤️ | Clima actual, sensación, horas y 7 días |
+| 📍 | GPS / ciudad manual |
+| 🎨 | Pieles **Original** y **Apple Feel** (+ tipografía Apple Soft / Inter) |
+| 🌓 | Día / noche automático o fijo |
+| 📶 | Offline con último parte guardado |
+| 📐 | Layout responsive (tablet, móvil landscape densos tipo Redmi) |
 
 ---
 
 ## Requisitos
 
-- Android **5.0+** (API 21); probado también en Android 7 / MIUI
-- Conexión a internet para el clima
-- Permiso de ubicación (opcional; si lo deniegas, puedes fijar una ciudad)
-
-No hace falta Google Play Services para el clima: la app habla directamente con Open-Meteo.
+- Android **5.0+** (API 21)
+- Internet para el clima
+- Ubicación opcional (si la deniegas, fija una ciudad)
 
 ---
 
 ## Uso rápido
 
-1. Instala el APK en el dispositivo.
-2. Concede **ubicación** si quieres detección automática.
-3. Deja la pantalla encendida (idealmente con el cargador conectado).
+1. Instala el APK del [release](https://github.com/kapi21/ClimaDesk/releases/tag/v2.0.3).
+2. En **Ajustes** elige piel (Original / Apple Feel) y tipografía si quieres.
+3. Déjalo en carga como reloj de mesa.
 
-### Usar como reloj de mesa (kiosk)
+### Kiosk (launcher)
 
-Desde **v1.8**, ClimaDesk puede ser tu **launcher (Home)** y abrirse tras reiniciar el móvil. En MIUI hace falta permitir **Autostart**; no hay pantalla de configuración dentro de la app.
+Desde **v1.8** puede ser Home y arrancar al reiniciar. En MIUI: permitir **Autostart**.
 
-**Activar**
+**Activar:** Home → ClimaDesk → Siempre.  
+**Quitar:** Ajustes → Apps → ClimaDesk → defaults / Autostart.
 
-1. Instala o actualiza ClimaDesk.
-2. MIUI: **Seguridad → Autostart** → permitir ClimaDesk.
-3. Pulsa **Home** → elige **ClimaDesk** → **Siempre**.
+### Gestos
 
-**Quitar**
-
-1. **Ajustes → Apps → ClimaDesk → Abrir de forma predeterminada** → borrar defaults (o elige el launcher del sistema al pulsar Home).
-2. Desactiva Autostart de ClimaDesk.
-3. O desinstala la app.
-
-Más detalle en [HANDOFF.md](HANDOFF.md) y en `docs/superpowers/specs/2026-09-28-kiosk-hard-design.md`.
-
-### Gestos útiles
-
-- **📍** — forzar ubicación automática  
-- **↻** — refrescar el clima ahora  
-- **Tocar el nombre de la ciudad** — elegir ciudad manualmente  
-- **Pulsación larga en la fecha** — ajustar el tamaño de la interfaz  
+- **📍** — auto-ubicación  
+- **↻** — refrescar clima  
+- **Ciudad** — selector manual  
+- **⚙️** — tipografía, piel, día/noche, intervalo  
 
 ---
 
 ## Compilar
-
-El código Android está en `kiosk-app/`.
-
-```bash
-cd kiosk-app
-./gradlew assembleDebug
-```
-
-En Windows:
 
 ```bat
 cd kiosk-app
 gradlew.bat assembleDebug
 ```
 
-El APK queda en:
-
-`kiosk-app/app/build/outputs/apk/debug/app-debug.apk`
+APK: `kiosk-app/app/build/outputs/apk/debug/app-debug.apk`
 
 ---
 
 ## Privacidad
 
-- No hay cuentas ni telemetría propia.
-- La ubicación y el clima se consultan a APIs públicas de Open-Meteo.
-- La ciudad elegida y el último parte se guardan solo en el dispositivo (`localStorage` del WebView).
+Sin cuentas ni telemetría propia. Open-Meteo para clima; ciudad y caché solo en el dispositivo.
 
 ---
 
 ## Roadmap
 
-| Prioridad | Qué | Estado |
-|-----------|-----|--------|
-| Hecho | Reloj + clima kiosk, GPS/ciudad, offline, día/noche, mini-pronóstico | ✅ v1.6 |
-| Hecho | Selector de ciudad con búsqueda (sin `prompt`) | ✅ |
-| Hecho | Package / `applicationId` → `es.climadesk.app` | ✅ v1.7 |
-| Hecho | Icono propio reloj+sol (adaptive + legacy) | ✅ |
-| Hecho | Kiosk duro: Home + autoarranque (MIUI) | ✅ v1.8 |
-| Siguiente | Modo solo-reloj | Pendiente (P2) |
-| Luego | APK release firmada + tag en GitHub | Aplazado (P3-B, sin keystore aún) |
+| Estado | Qué |
+|--------|-----|
+| ✅ | APK universal 2.0.3 (pieles + responsive Redmi/Tab) |
+| ✅ | Kiosk Home + autoarranque |
+| Opcional | Piel Mono e-ink en la misma APK |
+| Luego | `targetSdk` alto / Play Store (si se publica) |
 
-Estado de desarrollo más detallado: [HANDOFF.md](HANDOFF.md).
+Detalle: [HANDOFF.md](HANDOFF.md).
 
 ---
 

@@ -1,10 +1,32 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-skin="original">
 <head>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('climadesk_skin');
+        document.documentElement.setAttribute('data-skin', s === 'apple' ? 'apple' : 'original');
+      } catch (e) {
+        document.documentElement.setAttribute('data-skin', 'original');
+      }
+      // Modo viewport real (Redmi dens 320 → ~640×360 CSS en landscape)
+      function applyVp() {
+        var h = window.innerHeight || document.documentElement.clientHeight || 800;
+        var w = window.innerWidth || document.documentElement.clientWidth || 1280;
+        var mode = 'tablet';
+        if (h <= 400 || (w <= 700 && h <= 480)) mode = 'phone-short';
+        else if (h <= 560 || w <= 900) mode = 'phone';
+        document.documentElement.setAttribute('data-vp', mode);
+      }
+      applyVp();
+      window.addEventListener('resize', applyVp);
+      window.addEventListener('orientationchange', function () { setTimeout(applyVp, 120); });
+    })();
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f1ea" />
-  <title>SwitchBot E-Ink Color Dashboard</title>
+  <title>ClimaDesk</title>
   <style>
     @font-face {
       font-family: 'Casio115';
@@ -26,8 +48,39 @@
       font-family: 'RetroComputer';
       src: url('fonts/retro_computer_personal_use.ttf') format('truetype');
     }
+    @font-face {
+      font-family: 'AppleSoft';
+      src: url('fonts/InterDisplay-Thin.ttf') format('truetype');
+      font-weight: 100;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'AppleSoft';
+      src: url('fonts/InterDisplay-ExtraLight.ttf') format('truetype');
+      font-weight: 200;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'AppleSoft';
+      src: url('fonts/InterDisplay-Light.ttf') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'AppleSoft';
+      src: url('fonts/InterDisplay-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'AppleSoft';
+      src: url('fonts/InterDisplay-Medium.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+    }
 
-    :root {
+    /* Original = Tab Color actual */
+    html[data-skin="original"] {
       --night: 0;
       --bg: #f4f1ea;
       --card-bg: #fdfcf9;
@@ -39,10 +92,15 @@
       --text-faint: #888880;
       --badge-bg: #e1f5fe;
       --badge-border: #81d4fa;
+      --card-shadow: none;
       --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --stroke-w: 2.3;
+      --num-weight: 800;
+      --num-tracking: -0.01em;
+      --num-color: var(--text-main);
     }
 
-    body.night {
+    html[data-skin="original"] body.night {
       --bg: #121418;
       --card-bg: #1a1d24;
       --tile-bg: #222630;
@@ -53,6 +111,43 @@
       --text-faint: #6c7382;
       --badge-bg: #102a45;
       --badge-border: #1976d2;
+      --num-color: var(--text-main);
+    }
+
+    /* Apple Feel */
+    html[data-skin="apple"] {
+      --night: 0;
+      --bg: #F2F2F7;
+      --card-bg: #FFFFFF;
+      --tile-bg: #EBEBF0;
+      --border-ink: #C6C6C8;
+      --border-light: #E5E5EA;
+      --text-main: #1C1C1E;
+      --text-muted: #8E8E93;
+      --text-faint: #AEAEB2;
+      --badge-bg: #E5E5EA;
+      --badge-border: #C6C6C8;
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --stroke-w: 1.8;
+      --num-weight: 200;
+      --num-tracking: -0.04em;
+      --num-color: #000000;
+    }
+
+    html[data-skin="apple"] body.night {
+      --bg: #000000;
+      --card-bg: #1C1C1E;
+      --tile-bg: #2C2C2E;
+      --border-ink: #38383A;
+      --border-light: #2C2C2E;
+      --text-main: #F2F2F7;
+      --text-muted: #8E8E93;
+      --text-faint: #636366;
+      --badge-bg: #2C2C2E;
+      --badge-border: #38383A;
+      --card-shadow: none;
+      --num-color: #FFFFFF;
     }
 
     body.night .seg.off {
@@ -60,7 +155,7 @@
       opacity: 0.05;
     }
 
-    body.night .left-section-bottom {
+    html[data-skin="original"] body.night .left-section-bottom {
       background-color: #1c1d23;
     }
 
@@ -81,6 +176,11 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    /* Escala base universal (móvil / tablet) */
+    html {
+      font-size: 16px;
     }
 
     html, body {
@@ -817,18 +917,426 @@
       color: var(--bg);
     }
 
-    /* Adaptación vertical */
+
+    /* --- Apple Feel overrides (layout tablet intacto) --- */
+    html[data-skin="apple"] .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+    }
+
+    html[data-skin="apple"] .card-left,
+    html[data-skin="apple"] .card-middle,
+    html[data-skin="apple"] .card-right {
+      padding: 12px;
+      /* gap no fiable en WebView viejo: usamos margin entre hijos */
+      gap: 0;
+    }
+
+    html[data-skin="apple"] .card-left,
+    html[data-skin="apple"] .card-middle {
+      margin-right: 14px;
+    }
+
+    /* Aire vertical entre tiles (compatible WebView antiguo) */
+    html[data-skin="apple"] .card-left > .left-section-middle,
+    html[data-skin="apple"] .card-left > .left-section-bottom,
+    html[data-skin="apple"] .card-left > .divider + .left-section-middle,
+    html[data-skin="apple"] .card-left > .divider + .left-section-bottom {
+      margin-top: 20px;
+    }
+
+    html[data-skin="apple"] .card-middle > .metrics-list {
+      margin-top: 16px;
+    }
+
+    html[data-skin="apple"] .metrics-list > .metric-row + .metric-row {
+      margin-top: 14px;
+    }
+
+    html[data-skin="apple"] .card-right > .forecast-row + .forecast-row {
+      margin-top: 14px;
+    }
+
+    html[data-skin="apple"] .hourly-forecast-row {
+      gap: 0;
+    }
+
+    html[data-skin="apple"] .hourly-item + .hourly-item {
+      margin-left: 10px;
+    }
+
+    html[data-skin="apple"] .divider {
+      display: none;
+    }
+
+    /* Contenedor blanco + tiles grises (sin mini-cards blancas anidadas) */
+    html[data-skin="apple"] .left-section-top,
+    html[data-skin="apple"] .left-section-middle,
+    html[data-skin="apple"] .left-section-bottom,
+    html[data-skin="apple"] .air-top-row,
+    html[data-skin="apple"] .metric-row,
+    html[data-skin="apple"] .forecast-row {
+      background: var(--tile-bg);
+      border: none;
+      border-radius: 12px;
+      box-shadow: none;
+    }
+
+    html[data-skin="apple"] .left-section-bottom {
+      background-color: var(--tile-bg);
+    }
+
+    html[data-skin="apple"] .air-top-row {
+      border-bottom: none;
+      margin: 0;
+    }
+
+    html[data-skin="apple"] .air-col:not(:last-child)::after {
+      background-color: var(--border-light);
+      opacity: 0.7;
+    }
+
+    html[data-skin="apple"] .current-condition-row,
+    html[data-skin="apple"] .feels-like-bar,
+    html[data-skin="apple"] .hourly-item {
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    html[data-skin="apple"] .metrics-list {
+      padding: 0;
+      gap: 0;
+    }
+
+    html[data-skin="apple"] .top-bar {
+      font-weight: 500;
+    }
+
+    html[data-skin="apple"] .sync-badge {
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    html[data-skin="apple"] .header-date,
+    html[data-skin="apple"] .condition-text,
+    html[data-skin="apple"] .feels-label,
+    html[data-skin="apple"] .air-label,
+    html[data-skin="apple"] .metric-left,
+    html[data-skin="apple"] .day-label,
+    html[data-skin="apple"] .day-sub,
+    html[data-skin="apple"] .day-condition-desc {
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    html[data-skin="apple"] .svg-clock {
+      display: none;
+    }
+
+    .apple-clock {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 126px;
+      flex-shrink: 0;
+      margin: 1px 0;
+    }
+
+    html[data-skin="apple"] .apple-clock {
+      display: flex;
+    }
+
+    .apple-clock-time {
+      font-size: 5.8rem;
+      font-weight: var(--num-weight);
+      letter-spacing: var(--num-tracking);
+      line-height: 1;
+      color: var(--num-color);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    html[data-skin="apple"] .apple-clock-time,
+    html[data-skin="apple"] .temp-range-text,
+    html[data-skin="apple"] .feels-val,
+    html[data-skin="apple"] .hourly-temp,
+    html[data-skin="apple"] .hourly-time,
+    html[data-skin="apple"] .air-val,
+    html[data-skin="apple"] .metric-right,
+    html[data-skin="apple"] .forecast-temp,
+    html[data-skin="apple"] .forecast-rain-prob,
+    html[data-skin="apple"] .sun-value {
+      color: var(--num-color);
+      font-weight: var(--num-weight);
+      letter-spacing: var(--num-tracking);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[data-skin="apple"] .forecast-rain-prob {
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    html[data-skin="apple"] .ink-stroke {
+      stroke-width: var(--stroke-w);
+    }
+
+    html[data-skin="apple"] .settings-modal,
+    html[data-skin="apple"] .city-picker {
+      border: 1px solid var(--border-ink);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+      background: var(--card-bg);
+    }
+
+    html[data-skin="apple"] .settings-section {
+      border: none;
+    }
+
+    html[data-skin="apple"] .settings-section-title {
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+
+    .sun-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-main);
+    }
+
+    .sun-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ===== Responsive universal (data-vp por JS: tablet | phone | phone-short) ===== */
+
+    html[data-vp="tablet"] {
+      font-size: 15px;
+    }
+
+    html[data-vp="phone"] {
+      font-size: 12px;
+    }
+
+    html[data-vp="phone"] .container {
+      padding: 4px 6px 5px;
+    }
+
+    html[data-vp="phone"] .top-bar {
+      height: 24px;
+    }
+
+    html[data-vp="phone"] .apple-clock-time {
+      font-size: 3.8rem;
+    }
+
+    html[data-vp="phone"] .svg-clock {
+      height: 88px;
+      margin: 0;
+    }
+
+    html[data-vp="phone"] .clock-digit {
+      width: 46px;
+      height: 82px;
+    }
+
+    html[data-vp="phone"] .clock-colon {
+      width: 14px;
+      height: 82px;
+    }
+
+    /* Redmi 4X landscape dens 320 ≈ 640×360 CSS */
+    html[data-vp="phone-short"] {
+      font-size: 10px;
+    }
+
+    html[data-vp="phone-short"] .container {
+      padding: 2px 4px 3px;
+    }
+
+    html[data-vp="phone-short"] .top-bar {
+      height: 20px;
+      font-size: 1rem;
+    }
+
+    html[data-vp="phone-short"] .status-icon {
+      width: 18px;
+      height: 18px;
+      margin-left: 8px;
+    }
+
+    html[data-vp="phone-short"] .card-left,
+    html[data-vp="phone-short"] .card-middle {
+      margin-right: 4px;
+    }
+
+    html[data-vp="phone-short"] .header-date {
+      font-size: 0.95rem;
+      line-height: 1.05;
+    }
+
+    html[data-vp="phone-short"] .apple-clock {
+      height: 64px;
+      margin: 0;
+    }
+
+    html[data-vp="phone-short"] .apple-clock-time {
+      font-size: 3.35rem;
+      letter-spacing: -0.05em;
+    }
+
+    html[data-vp="phone-short"] .svg-clock {
+      height: 66px;
+      margin: 0;
+    }
+
+    html[data-vp="phone-short"] .clock-digit {
+      width: 34px;
+      height: 62px;
+    }
+
+    html[data-vp="phone-short"] .clock-colon {
+      width: 11px;
+      height: 62px;
+    }
+
+    html[data-vp="phone-short"] .left-section-top {
+      padding: 2px 5px 2px;
+      flex: 1.05;
+      justify-content: space-around;
+    }
+
+    html[data-vp="phone-short"] .current-condition-row {
+      padding: 2px 6px;
+    }
+
+    html[data-vp="phone-short"] .left-section-middle {
+      padding: 3px 5px;
+      flex: 1;
+    }
+
+    html[data-vp="phone-short"] .left-section-bottom {
+      padding: 3px 6px;
+      flex: 0.42;
+    }
+
+    html[data-vp="phone-short"] .weather-main-icon {
+      width: 32px;
+      height: 32px;
+      margin-right: 8px;
+    }
+
+    html[data-vp="phone-short"] .condition-text {
+      font-size: 1.05rem;
+    }
+
+    html[data-vp="phone-short"] .temp-range-text {
+      font-size: 1.25rem;
+    }
+
+    html[data-vp="phone-short"] .hourly-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    html[data-vp="phone-short"] .sun-time svg {
+      width: 28px;
+      height: 28px;
+      margin-right: 6px;
+    }
+
+    html[data-vp="phone-short"] .metric-icon {
+      width: 22px;
+      height: 22px;
+      margin-right: 6px;
+    }
+
+    html[data-vp="phone-short"] .forecast-icon {
+      width: 22px;
+      height: 22px;
+      margin-right: 4px;
+    }
+
+    html[data-vp="phone-short"] .day-condition-desc {
+      display: none;
+    }
+
+    html[data-vp="phone-short"] .day-sub {
+      display: none;
+    }
+
+    html[data-vp="phone-short"] .air-top-row {
+      padding: 4px 4px;
+    }
+
+    html[data-vp="phone-short"] .metrics-list {
+      padding: 2px 6px;
+      gap: 0;
+    }
+
+    html[data-vp="phone-short"] .card-right {
+      padding: 3px 4px;
+      gap: 0;
+    }
+
+    html[data-vp="phone-short"][data-skin="apple"] .card-left,
+    html[data-vp="phone-short"][data-skin="apple"] .card-middle,
+    html[data-vp="phone-short"][data-skin="apple"] .card-right {
+      padding: 4px;
+    }
+
+    html[data-vp="phone-short"][data-skin="apple"] .card-left > .left-section-middle,
+    html[data-vp="phone-short"][data-skin="apple"] .card-left > .left-section-bottom {
+      margin-top: 6px;
+    }
+
+    html[data-vp="phone-short"][data-skin="apple"] .card-middle > .metrics-list {
+      margin-top: 6px;
+    }
+
+    html[data-vp="phone-short"][data-skin="apple"] .metrics-list > .metric-row + .metric-row,
+    html[data-vp="phone-short"][data-skin="apple"] .card-right > .forecast-row + .forecast-row {
+      margin-top: 5px;
+    }
+
+    html[data-vp="phone-short"][data-skin="apple"] .hourly-item + .hourly-item {
+      margin-left: 4px;
+    }
+
+    /* Portrait: apilar columnas */
     @media (orientation: portrait) {
       .dashboard-grid {
         flex-direction: column;
         overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
       }
       .card-left, .card-middle {
         margin-right: 0;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
+        flex: 0 0 auto;
+      }
+      html[data-skin="apple"] .card-left,
+      html[data-skin="apple"] .card-middle {
+        margin-right: 0;
+        margin-bottom: 10px;
+      }
+      .card-right {
+        flex: 0 0 auto;
+        min-height: 240px;
       }
       .card {
-        min-height: 280px;
+        min-height: 200px;
       }
     }
   </style>
@@ -936,6 +1444,9 @@
             <svg class="clock-digit" id="digit-m1" viewBox="0 0 60 100"></svg>
             <svg class="clock-digit" id="digit-m2" viewBox="0 0 60 100"></svg>
           </div>
+          <div class="apple-clock" id="apple-clock" aria-hidden="true">
+            <span class="apple-clock-time" id="txt-apple-time">--:--</span>
+          </div>
 
           <!-- Clima actual y rango -->
           <div class="current-condition-row">
@@ -1002,7 +1513,7 @@
             </svg>
             <div style="display:flex;flex-direction:column;text-align:left">
               <span style="font-size:0.85rem;font-weight:800;color:var(--text-muted);letter-spacing:0.04em">AMANECER</span>
-              <span id="txt-sunrise" style="font-size:1.75rem;font-weight:800;line-height:1;color:var(--text-main)">--:--</span>
+              <span id="txt-sunrise" class="sun-value">--:--</span>
             </div>
           </div>
           <div class="sun-time">
@@ -1017,7 +1528,7 @@
             </svg>
             <div style="display:flex;flex-direction:column;text-align:left">
               <span style="font-size:0.85rem;font-weight:800;color:var(--text-muted);letter-spacing:0.04em">ATARDECER</span>
-              <span id="txt-sunset" style="font-size:1.75rem;font-weight:800;line-height:1;color:var(--text-main)">--:--</span>
+              <span id="txt-sunset" class="sun-value">--:--</span>
             </div>
           </div>
         </div>
@@ -1172,6 +1683,7 @@
         <div class="settings-section-title">Tipografía de la Interfaz</div>
         <select class="settings-select" id="select-font">
           <option value="system">Sistema (Por defecto)</option>
+          <option value="AppleSoft">Apple Soft (Inter)</option>
           <option value="Casio115">Casio FX-115 (Calculadora)</option>
           <option value="Casio9860">Casio FX-9860 (Gráfica)</option>
           <option value="DotMatrix">Dot Matrix (Matriz de puntos)</option>
@@ -1180,7 +1692,16 @@
         </select>
       </div>
 
-      <!-- 2. Tema Visual -->
+      <!-- 2. Estilo visual -->
+      <div class="settings-section">
+        <div class="settings-section-title">Estilo visual</div>
+        <div class="settings-btn-group" id="skin-btn-group">
+          <button type="button" class="settings-btn" data-skin="original">Original</button>
+          <button type="button" class="settings-btn" data-skin="apple">Apple Feel</button>
+        </div>
+      </div>
+
+      <!-- 3. Tema Visual -->
       <div class="settings-section">
         <div class="settings-section-title">Modo de Pantalla</div>
         <div class="settings-btn-group" id="theme-btn-group">
@@ -1232,12 +1753,14 @@
     var STORAGE_KEY_LON = "climadesk_lon";
     var STORAGE_KEY_LAST_WEATHER = "climadesk_last_weather_v3";
     var STORAGE_KEY_THEME = "climadesk_theme_mode";
+    var STORAGE_KEY_SKIN = "climadesk_skin";
     var STORAGE_KEY_FONT = "climadesk_font_key";
     var STORAGE_KEY_INTERVAL = "climadesk_refresh_interval";
     var REFRESH_INTERVAL_MS = 20 * 60 * 1000;
 
     var FONT_MAP = {
       'system': '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      'AppleSoft': "'AppleSoft', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       'Casio115': "'Casio115', sans-serif",
       'Casio9860': "'Casio9860', sans-serif",
       'DotMatrix': "'DotMatrix', sans-serif",
@@ -1255,6 +1778,28 @@
     }
 
     var themeMode = "auto"; // "auto" | "day" | "night"
+    var uiSkin = "original"; // "original" | "apple"
+
+    function getSavedSkin() {
+      try {
+        var s = localStorage.getItem(STORAGE_KEY_SKIN);
+        return s === 'apple' ? 'apple' : 'original';
+      } catch (e) {
+        return 'original';
+      }
+    }
+
+    function applySkin(skin, opts) {
+      uiSkin = (skin === 'apple') ? 'apple' : 'original';
+      document.documentElement.setAttribute('data-skin', uiSkin);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', uiSkin === 'apple' ? '#F2F2F7' : '#f4f1ea');
+      try { localStorage.setItem(STORAGE_KEY_SKIN, uiSkin); } catch (e) {}
+      var appleClock = document.getElementById('apple-clock');
+      if (appleClock) appleClock.setAttribute('aria-hidden', uiSkin === 'apple' ? 'false' : 'true');
+      if (opts && opts.reload) location.reload();
+    }
+
     var todaySunriseStr = null;
     var todaySunsetStr = null;
     // Atenuacion estilo WebClima: elevacion solar -> --night (0..1) -> overlay * 0.45
@@ -1515,6 +2060,9 @@
       setDigit(document.getElementById('digit-h2'), hStr.charAt(1));
       setDigit(document.getElementById('digit-m1'), mStr.charAt(0));
       setDigit(document.getElementById('digit-m2'), mStr.charAt(1));
+
+      var appleTime = document.getElementById('txt-apple-time');
+      if (appleTime) appleTime.textContent = hStr + ':' + mStr;
 
       var y = now.getFullYear();
       var mo = now.getMonth() + 1;
@@ -1989,6 +2537,14 @@
         });
       }
 
+      var skinBtns = document.querySelectorAll('#skin-btn-group .settings-btn');
+      for (var si = 0; si < skinBtns.length; si++) {
+        skinBtns[si].addEventListener('click', function() {
+          var next = this.getAttribute('data-skin');
+          if (next !== uiSkin) applySkin(next, { reload: true });
+        });
+      }
+
       // Selector de modo de tema
       var themeBtns = document.querySelectorAll('#theme-btn-group .settings-btn');
       for (var i = 0; i < themeBtns.length; i++) {
@@ -2045,17 +2601,28 @@
           localStorage.removeItem(STORAGE_KEY_FONT);
           localStorage.removeItem(STORAGE_KEY_THEME);
           localStorage.removeItem(STORAGE_KEY_INTERVAL);
+          localStorage.removeItem(STORAGE_KEY_SKIN);
           applyFont('system');
           themeMode = 'auto';
           updateTheme();
           REFRESH_INTERVAL_MS = 20 * 60 * 1000;
           startRefreshTimer();
+          if (uiSkin !== 'original') {
+            applySkin('original', { reload: true });
+            return;
+          }
           syncSettingsUI();
         });
       }
     }
 
     function syncSettingsUI() {
+      var skinBtns = document.querySelectorAll('#skin-btn-group .settings-btn');
+      for (var s = 0; s < skinBtns.length; s++) {
+        if (skinBtns[s].getAttribute('data-skin') === uiSkin) skinBtns[s].classList.add('active');
+        else skinBtns[s].classList.remove('active');
+      }
+
       var themeBtns = document.querySelectorAll('#theme-btn-group .settings-btn');
       for (var i = 0; i < themeBtns.length; i++) {
         if (themeBtns[i].getAttribute('data-theme') === themeMode) {
@@ -2111,6 +2678,8 @@
       if (savedInterval) {
         REFRESH_INTERVAL_MS = parseInt(savedInterval, 10) * 60 * 1000;
       }
+
+      applySkin(getSavedSkin());
 
       var savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
       if (savedTheme) {
